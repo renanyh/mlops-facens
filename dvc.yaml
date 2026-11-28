@@ -59,9 +59,9 @@ stages:
         cache: false
 
   compare:
-    cmd: python desafio01/compare_models.py
+    cmd: python src/compare_models.py
     deps:
-      - desafio01/compare_models.py
+      - src/compare_models.py
       - models
       - data/split/test.csv
     metrics:
