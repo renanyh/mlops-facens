@@ -124,23 +124,23 @@ stages:
       md5: 53eac169d47f1927cffda77e557cd3a3
       size: 144466
   compare:
-    cmd: python desafio01/compare_models.py
+    cmd: python src/compare_models.py
     deps:
     - path: data/split/test.csv
       hash: md5
-      md5: d53a2c5205af26fa4c086b084773afd4
-      size: 36998
-    - path: desafio01/compare_models.py
+      md5: 61194dbf3e988fed8cb6219dc7756c04
+      size: 36709
+    - path: models
+      hash: md5
+      md5: 3ad67ee3a0a55227d64ae2f551c159ef.dir
+      size: 548713
+      nfiles: 2
+    - path: src/compare_models.py
       hash: md5
       md5: 1081e4a11b70ffdea805b20d2c630453
       size: 3334
-    - path: models
-      hash: md5
-      md5: dc68734355b325e6ed51ede025e9a1c2.dir
-      size: 553537
-      nfiles: 2
     outs:
     - path: reports/comparacao.json
       hash: md5
-      md5: e57b6c9c22abe8f16f5de1c80fdc0e6f
-      size: 348
+      md5: bd45c673d7875ee23adc7a98421140ac
+      size: 347
