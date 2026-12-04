@@ -12,6 +12,21 @@ from fastapi import FastAPI
 from mlflow import MlflowClient
 from pydantic import BaseModel, Field
 
+try:
+    import opentelemetry._logs as _otel_logs
+
+    _orig_get_logger = _otel_logs.get_logger
+
+    def _compat_get_logger(name, version=None, logger_provider=None, **kwargs):
+        try:
+            return _orig_get_logger(name, version=version, logger_provider=logger_provider, **kwargs)
+        except TypeError:
+            return _orig_get_logger(name)
+
+    _otel_logs.get_logger = _compat_get_logger
+except Exception:
+    pass
+
 # Endereço e credenciais do MLflow (DagsHub). No Codespace vêm do .env, que vale mais que o padrão
 # do devcontainer. No Docker e no GitHub Actions não há .env: vêm das variáveis de ambiente.
 load_dotenv(override=True)
